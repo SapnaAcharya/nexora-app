@@ -1,0 +1,8 @@
+node_modules/
+.next/
+bin/
+obj/
+.env*
+!.env.example
+appsettings.Development.json
+apps/api/uploads/

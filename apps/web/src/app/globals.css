@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #1e3a8a;
+  --color-electric: #2563eb;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --color-brand: #1e3a8a;
+  --color-brand-600: #1d4ed8;
+  --color-brand-500: #2563eb;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body { background: #f8fafc; color: #0f172a; }
+
+.bg-hero { background: linear-gradient(150deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%); }
+
+.blob { position: absolute; border-radius: 9999px; filter: blur(70px); pointer-events: none; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(50px, -40px, 0) scale(1.15); } }
+
+.field { width: 100%; border-radius: 0.75rem; border: 1px solid #e2e8f0; background: #fff; padding: 0.65rem 0.9rem; font-size: 0.875rem; outline: none; }
+.field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px #2563eb33; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.75rem; background: #1e3a8a; color: #fff; padding: 0.65rem 1.2rem; font-size: 0.875rem; font-weight: 600; transition: background 0.2s, transform 0.2s; }
+.btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+.btn:disabled { opacity: 0.6; transform: none; }
+
+.prose-nx { line-height: 1.8; color: #334155; overflow-wrap: anywhere; }
+.prose-nx h1, .prose-nx h2, .prose-nx h3 { color: #1e3a8a; font-weight: 700; margin: 1.6em 0 0.6em; line-height: 1.3; }
+.prose-nx h1 { font-size: 1.7rem; } .prose-nx h2 { font-size: 1.4rem; } .prose-nx h3 { font-size: 1.15rem; }
+.prose-nx p, .prose-nx ul, .prose-nx ol, .prose-nx pre, .prose-nx table, .prose-nx blockquote { margin: 0 0 1em; }
+.prose-nx ul { list-style: disc; padding-left: 1.4em; } .prose-nx ol { list-style: decimal; padding-left: 1.4em; }
+.prose-nx a { color: #2563eb; text-decoration: underline; }
+.prose-nx blockquote { border-left: 4px solid #2563eb; background: #eff6ff; padding: 0.7em 1em; border-radius: 0 0.75rem 0.75rem 0; }
+.prose-nx pre { background: #0f172a; color: #e2e8f0; padding: 1em; border-radius: 0.75rem; overflow-x: auto; }
+.prose-nx img { border-radius: 0.75rem; max-width: 100%; }
+.prose-nx table { border-collapse: collapse; display: block; overflow-x: auto; }
+.prose-nx th, .prose-nx td { border: 1px solid #e2e8f0; padding: 0.4em 0.8em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.card { border-radius: 1rem; border: 1px solid #e2e8f0; background: #fff; box-shadow: 0 1px 2px #0f172a0a; }
+.card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+.card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 30px #1e3a8a1a; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.75rem; border: 1px solid #cbd5e1; background: #fff; color: #1e3a8a; padding: 0.6rem 1.1rem; font-size: 0.875rem; font-weight: 600; transition: border-color 0.2s, background 0.2s; }
+.btn-ghost:hover { border-color: #2563eb; background: #eff6ff; }
+
+/* One scroll animation system for the public site and dashboards.
+   Uses `translate`, so it does not clash with Motion's `transform`.
+   Browsers without scroll timelines simply show the content. */
+@supports (animation-timeline: view()) {
+  :is(.site-main, .portal-main) :is(h2, .card) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+
+.btn { position: relative; overflow: hidden; }
+.btn::after { content: ""; position: absolute; inset: 0; translate: -120% 0; background: linear-gradient(110deg, transparent 35%, #ffffff55 50%, transparent 65%); transition: translate 0.6s; }
+.btn:hover::after { translate: 120% 0; }
+
+/* Public site: cinematic dark surface and glass panels. */
+.bg-cinema { background: radial-gradient(52rem 32rem at 8% 12%, #0ea5e933, transparent 70%), linear-gradient(150deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%); }
+.bg-grid { background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); }
+.glass { border: 1px solid #ffffff24; background: #ffffff12; backdrop-filter: blur(14px); }
