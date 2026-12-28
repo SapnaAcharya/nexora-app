@@ -247,14 +247,19 @@ export function FeatureExplorer() {
     return () => clearTimeout(timer);
   }, [playing, index, features.length]);
 
+  // Pointing at a category or a feature shows it; on touch screens, tapping does.
+  const pickCategory = (i: number) => {
+    setCategory(i);
+    setIndex(0);
+  };
+
   return (
     <div className="mt-10" onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} onPointerDown={() => setTouched(true)} onKeyDown={() => setTouched(true)}>
       <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Feature category">
         {categories.map((c, i) => (
-          <button key={c.name} type="button" onClick={() => { setCategory(i); setIndex(0); }} aria-pressed={category === i} className={`relative flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${category === i ? "text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-brand"}`}>
+          <button key={c.name} type="button" onClick={() => pickCategory(i)} onPointerEnter={(e) => e.pointerType === "mouse" && category !== i && pickCategory(i)} aria-pressed={category === i} className={`relative flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${category === i ? "text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-brand"}`}>
             {category === i && <motion.span layoutId="feature-category" className="absolute inset-0 rounded-full bg-brand" />}
             <c.icon size={16} className="relative" /> <span className="relative">{c.name}</span>
-            <span className={`relative rounded-full px-1.5 text-[11px] ${category === i ? "bg-white/20" : "bg-slate-100"}`}>{c.features.length}</span>
           </button>
         ))}
       </div>
@@ -265,7 +270,7 @@ export function FeatureExplorer() {
             const on = i === index;
             return (
               <li key={f.title}>
-                <button type="button" onClick={() => setIndex(i)} aria-pressed={on} className={`relative flex w-full items-start gap-4 overflow-hidden rounded-2xl border p-4 text-left transition ${on ? "border-brand-500 bg-white shadow-lg shadow-blue-900/10" : "border-transparent hover:bg-white"}`}>
+                <button type="button" onClick={() => setIndex(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setIndex(i)} onFocus={() => setIndex(i)} aria-pressed={on} className={`relative flex w-full items-start gap-4 overflow-hidden rounded-2xl border p-4 text-left transition ${on ? "border-brand-500 bg-white shadow-lg shadow-blue-900/10" : "border-transparent hover:bg-white"}`}>
                   <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl transition ${on ? "bg-brand text-white" : "bg-blue-50 text-brand"}`}><f.icon size={20} /></span>
                   <span>
                     <span className="block font-bold text-slate-900">{f.title}</span>

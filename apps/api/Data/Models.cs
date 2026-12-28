@@ -46,3 +46,20 @@ public class Enquiry
     public bool Handled { get; set; }
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 }
+
+public class CompanyApplication
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public required string CompanyName { get; set; }
+    public required string Industry { get; set; }
+    public required string EmployeeSize { get; set; }
+    public required string Address { get; set; }
+    public required string ContactName { get; set; }
+    public required string Email { get; set; }
+    public required string Phone { get; set; }
+    public required string Plan { get; set; }
+    public string Status { get; set; } = "Pending";
+    public string? ReviewNote { get; set; }
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ReviewedAt { get; set; }
+}

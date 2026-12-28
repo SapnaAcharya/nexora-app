@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Inbox, PanelsTopLeft, CalendarCheck, Fingerprint, Palmtree, Users, Wallet, Newspaper } from "lucide-react";
+import { PanelsTopLeft, CalendarCheck, Fingerprint, Palmtree, Users, Wallet, Newspaper, Building2 } from "lucide-react";
 
 const modules = [
   { name: "Weekly Blog", icon: Newspaper, href: "/admin/blog", note: "Write and schedule articles" },
   { name: "Website", icon: PanelsTopLeft, href: "/admin/website", note: "Edit text, plans and FAQ" },
-  { name: "Demo requests", icon: Inbox, href: "/admin/enquiries", note: "Read and follow up" },
+  { name: "Company applications", icon: Building2, href: "/admin/companies", note: "Review onboarding requests" },
   { name: "Employees", icon: Users },
   { name: "Attendance", icon: CalendarCheck },
   { name: "Leave", icon: Palmtree },

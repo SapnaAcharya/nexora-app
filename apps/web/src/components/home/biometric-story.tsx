@@ -1,52 +1,40 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "motion/react";
+import { AnimatePresence, motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Banknote, Check, Cloud, FileText, Fingerprint, LayoutDashboard, Server } from "lucide-react";
+import { Banknote, Check, FileText, Fingerprint, Server } from "lucide-react";
 import { SectionHeading } from "@/components/ds";
 import { useStill } from "@/components/ds/use-still";
 
 // One check-in followed from the fingerprint to the payslip. All names and figures are demonstration data.
 
-// The three "About Nexora" stories. Each one opens at a step and shows one home page paragraph.
-const chapters: Record<number, { title: string; paragraph: number }> = {
-  0: { title: "A finger scans, and Nexora knows", paragraph: 0 },
-  5: { title: "The day organises itself", paragraph: 1 },
-  7: { title: "Hours become wages", paragraph: 2 },
-};
-
+// The four steps of the story. The last three show the About paragraphs as their text.
 const steps = [
-  { title: "An employee scans a finger", text: "A quick touch on the terminal is all it takes to check in.", stop: 0 },
-  { title: "The device records attendance", text: "The terminal matches the fingerprint and saves who checked in, and when.", stop: 0 },
-  { title: "The record travels over your network", text: "It is sent through LAN, WAN, Wi-Fi or GPRS, whichever the site uses.", stop: 1 },
-  { title: "Device and server stay in sync", text: "Automatic synchronization keeps the same records on both sides.", stop: 2 },
-  { title: "Every branch reports to one place", text: "Offices in different locations are managed from one web browser.", stop: 2 },
-  { title: "The dashboard updates", text: "Present, late and on-leave figures reflect the new check-in, against each shift.", stop: 3 },
-  { title: "Reports build themselves", text: "Daily and monthly reports show late-in, early-out, absences and overtime.", stop: 4 },
-  { title: "Attendance turns into pay", text: "With the optional payroll module, worked hours become wages on a payslip.", stop: 5 },
+  { story: "A finger scans, and Nexora knows", title: "An employee scans a finger", text: "A quick touch on the terminal records who checked in, and when.", stop: 0 },
+  { story: "Connected everywhere", title: "The record syncs over your network", text: "It is sent through LAN, WAN, Wi-Fi or GPRS, and device and server stay in step.", stop: 1 },
+  { story: "The day organises itself", title: "Reports build themselves", text: "Daily and monthly reports show late-in, early-out, absences and overtime.", stop: 2 },
+  { story: "Hours become wages", title: "Attendance turns into pay", text: "With the optional payroll module, worked hours become wages on a payslip.", stop: 3 },
 ];
+const paragraphAt: (number | null)[] = [null, 0, 1, 2];
 
 // Where the record is, shown above the picture.
-const stops = [
-  ["Device", Fingerprint], ["Network", Server], ["Cloud", Cloud], ["Dashboard", LayoutDashboard], ["Report", FileText], ["Payroll", Banknote],
-] as const;
+const stops = [["Device", Fingerprint], ["Sync", Server], ["Report", FileText], ["Payroll", Banknote]] as const;
 
 const appear = (delay = 0) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.45 } });
 
 /** A line that draws itself, then carries a dot. Coordinates are in a 400 x 240 canvas. */
-function Wire({ d, delay = 0, both = false }: { d: string; delay?: number; both?: boolean }) {
+function Wire({ d, delay = 0 }: { d: string; delay?: number }) {
   const still = useStill();
   return (
     <g>
       <motion.path d={d} fill="none" stroke="#93c5fd" strokeWidth={2.5} initial={{ pathLength: still ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ delay, duration: 0.7 }} />
-      {!still && (both ? [false, true] : [false]).map((back) => (
-        <circle key={String(back)} r={5} fill={back ? "#10b981" : "#2563eb"} opacity={0}>
-          <animateMotion path={d} dur="1.8s" begin="indefinite" repeatCount="indefinite" keyPoints={back ? "1;0" : "0;1"} keyTimes="0;1" calcMode="linear"
-            ref={(el) => (el as SVGAnimationElement | null)?.beginElementAt(delay + (back ? 0.9 : 0.5))} />
-          <set attributeName="opacity" to="1" begin="indefinite" ref={(el) => (el as SVGAnimationElement | null)?.beginElementAt(delay + (back ? 0.9 : 0.5))} />
+      {!still && (
+        <circle r={5} fill="#2563eb" opacity={0}>
+          <animateMotion path={d} dur="1.8s" begin="indefinite" repeatCount="indefinite" ref={(el) => (el as SVGAnimationElement | null)?.beginElementAt(delay + 0.5)} />
+          <set attributeName="opacity" to="1" begin="indefinite" ref={(el) => (el as SVGAnimationElement | null)?.beginElementAt(delay + 0.5)} />
         </circle>
-      ))}
+      )}
     </g>
   );
 }
@@ -78,19 +66,6 @@ function Scan() {
   );
 }
 
-const record = [["Employee", "Employee A · sample"], ["Time", "9:00 AM"], ["Device", "Head office terminal"], ["Result", "Verified"]];
-
-function Capture() {
-  return (
-    <div className="mx-auto max-w-xs">
-      <p className="rounded-t-xl bg-navy px-4 py-2 text-xs font-bold text-white">Saved on the terminal</p>
-      <div className="rounded-b-xl border border-t-0 border-slate-200 px-4">
-        {record.map(([k, v], i) => <motion.p key={k} {...appear(0.2 + i * 0.25)} className="flex justify-between border-b border-slate-100 py-3 text-sm last:border-0"><span className="text-slate-500">{k}</span><b className={k === "Result" ? "text-emerald-700" : "text-slate-800"}>{v}</b></motion.p>)}
-      </div>
-    </div>
-  );
-}
-
 function Networks() {
   return (
     <Canvas label="The terminal sends the record to the server over LAN, WAN, Wi-Fi or GPRS.">
@@ -107,66 +82,6 @@ function Networks() {
       <Node x={56} y={120} label="Terminal" dark />
       <Node x={344} y={120} label="Server" dark />
     </Canvas>
-  );
-}
-
-function Sync() {
-  return (
-    <Canvas label="The terminal and the cloud server exchange records in both directions.">
-      <Wire d="M110 80 H 290" both />
-      <Node x={60} y={80} label="Terminal" dark />
-      <Node x={340} y={80} label="Cloud" sub="Nexora server" dark />
-      {["9:00  Employee A", "9:02  Employee B", "9:04  Employee C"].map((row, i) => (
-        <motion.g key={row} {...appear(0.6 + i * 0.3)}>
-          {[20, 270].map((x) => (
-            <g key={x}>
-              <rect x={x} y={130 + i * 34} width={110} height={26} rx={6} fill="#f8fafc" stroke="#e2e8f0" />
-              <text x={x + 10} y={147 + i * 34} fontSize={11} fill="#334155">{row}</text>
-            </g>
-          ))}
-        </motion.g>
-      ))}
-      <text x={200} y={66} textAnchor="middle" fontSize={11} fontWeight={700} fill="#047857">In sync</text>
-    </Canvas>
-  );
-}
-
-const sites = ["Head office", "Branch", "Warehouse", "Field site"];
-
-function Branches() {
-  return (
-    <Canvas label="Four sites send their attendance to one web browser through Nexora.">
-      {sites.map((name, i) => <Wire key={name} d={`M112 ${32 + i * 58} C 170 ${32 + i * 58}, 150 120, 205 120`} delay={i * 0.2} />)}
-      <Wire d="M245 120 H 290" delay={0.9} />
-      {sites.map((name, i) => <Node key={name} x={62} y={32 + i * 58} w={100} label={name} />)}
-      <circle cx={225} cy={120} r={30} fill="#1e3a8a" />
-      <text x={225} y={124} textAnchor="middle" fontSize={12} fontWeight={700} fill="#fff">Nexora</text>
-      <Node x={340} y={120} w={100} label="Browser" sub="one screen" dark />
-    </Canvas>
-  );
-}
-
-function Dashboard() {
-  return (
-    <div>
-      <div className="grid grid-cols-3 gap-3">
-        {[["Present", "46", "text-slate-900"], ["Late", "4", "text-amber-700"], ["On leave", "3", "text-slate-900"]].map(([label, value, tone], i) => (
-          <motion.div key={label} {...appear(i * 0.15)} className="rounded-xl border border-slate-200 p-3 text-center">
-            <p className="text-xs text-slate-500">{label}</p>
-            <p className={`font-display text-3xl font-extrabold ${tone}`}>{value}</p>
-          </motion.div>
-        ))}
-      </div>
-      <p className="mt-5 text-xs font-bold text-navy">Today&apos;s shifts</p>
-      {([["Morning", 0, 50], ["General", 25, 50], ["Evening", 50, 50]] as const).map(([name, start, width], i) => (
-        <div key={name} className="mt-2 flex items-center gap-3 text-xs">
-          <span className="w-14 text-slate-600">{name}</span>
-          <span className="relative h-5 flex-1 rounded bg-slate-100">
-            <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.5 + i * 0.2 }} style={{ left: `${start}%`, width: `${width}%` }} className="absolute inset-y-0 origin-left rounded bg-brand-500" />
-          </span>
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -202,7 +117,7 @@ function Payslip() {
   );
 }
 
-const scenes = [Scan, Capture, Networks, Sync, Branches, Dashboard, Report, Payslip];
+const scenes = [Scan, Networks, Report, Payslip];
 
 function Stage({ step }: { step: number }) {
   const Scene = scenes[step];
@@ -236,7 +151,28 @@ function Inline({ step }: { step: number }) {
   return <div ref={ref} className="mt-5 min-h-[27rem] lg:hidden">{seen && <Stage step={step} />}</div>;
 }
 
-export function BiometricStory({ title, paragraphs }: { title: string; paragraphs: { text: string }[] }) {
+function Word({ progress, from, to, children }: { progress: MotionValue<number>; from: number; to: number; children: string }) {
+  const opacity = useTransform(progress, [from, to], [0.12, 1]);
+  const y = useTransform(progress, [from, to], [10, 0]);
+  return <motion.span style={{ opacity, y }} className="inline-block">{children}</motion.span>;
+}
+
+/** Words rise and light up one after another, tied to how far the reader has scrolled. */
+function ScrollText({ text }: { text: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const still = useStill();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.55"] });
+  const words = text.split(" ");
+  return (
+    <p ref={ref} className="mt-4 text-lg leading-8 text-slate-700">
+      {still ? text : words.map((word, i) => (
+        <span key={i}><Word progress={scrollYProgress} from={i / words.length} to={(i + 1) / words.length}>{word}</Word> </span>
+      ))}
+    </p>
+  );
+}
+
+export function BiometricStory({ paragraphs }: { paragraphs: { text: string }[] }) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
@@ -257,21 +193,21 @@ export function BiometricStory({ title, paragraphs }: { title: string; paragraph
 
   return (
     <section className="bg-slate-50 px-5 pt-20">
-      <SectionHeading eyebrow={title} title="From fingerprint to payslip" text="Follow one check-in through Nexora, step by step." />
+      <SectionHeading eyebrow="How it works" title="From fingerprint to payslip" text="Follow one check-in through Nexora, step by step." />
       <div className="mx-auto mt-10 grid max-w-6xl gap-16 lg:grid-cols-2">
         <div className="relative">
           <span className="absolute bottom-0 left-4 top-0 hidden w-0.5 bg-slate-200 lg:block" aria-hidden><span ref={bar} className="block h-full w-full origin-top bg-brand-500" /></span>
           <ol ref={list}>
             {steps.map((s, i) => {
-              const chapter = chapters[i];
               return (
                 <li key={s.title} data-step={i} className="relative flex flex-col justify-center py-8 lg:min-h-[62vh] lg:pl-16">
                   <span className={`absolute left-0 hidden h-9 w-9 place-items-center rounded-full text-sm font-bold transition lg:grid ${active >= i ? "bg-brand text-white" : "bg-white text-slate-400 ring-1 ring-slate-200"}`} aria-hidden>{i + 1}</span>
                   <div className={`transition-opacity duration-500 ${active === i ? "" : "lg:opacity-40"}`}>
-                    {chapter && <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-brand-500">{chapter.title}</p>}
-                    <h3 className="font-display text-2xl font-extrabold text-navy">{s.title}</h3>
-                    <p className="mt-3 leading-7 text-slate-600">{s.text}</p>
-                    {chapter && paragraphs[chapter.paragraph] && <p className="mt-4 rounded-xl border-l-4 border-brand-500 bg-white p-4 text-sm leading-7 text-slate-600">{paragraphs[chapter.paragraph].text}</p>}
+                    <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ amount: 0.8 }} transition={{ duration: 0.5 }}>
+                      <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-brand-500">{s.story}</p>
+                      <h3 className="font-display text-3xl font-extrabold text-navy">{s.title}</h3>
+                    </motion.div>
+                    <ScrollText text={paragraphs[paragraphAt[i] ?? -1]?.text ?? s.text} />
                   </div>
                   <Inline step={i} />
                 </li>

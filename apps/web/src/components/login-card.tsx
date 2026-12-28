@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -56,7 +55,7 @@ export function LoginCard({ startOpen = false }: { startOpen?: boolean }) {
         )}
       </AnimatePresence>
 
-      <p className="mt-4 text-right text-sm">or <Link href="/reseller-login" className="ml-1 text-brand-500 hover:underline">Reseller Login</Link></p>
+      <p className="mt-4 text-right text-sm">or <a href="https://nexorahrms.com/login/hrms?type=partner" className="ml-1 text-brand-500 hover:underline">Reseller Login</a></p>
 
       <ul className="mt-6 space-y-2 border-t border-slate-100 pt-5 text-xs">
         {[

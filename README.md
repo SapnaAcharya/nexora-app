@@ -16,10 +16,9 @@ It is created only when the database has no users.
 
 ## Editing the website
 
-Sign in at `/sign-in`, then (**Main page text** and **Phone numbers** drive the home page; the other blocks
-appear on `/showcase` and the pricing page):
-- **Website**: announcement bar, home hero, login page text, phone numbers, modules, plans and FAQ.
-- **Demo requests**: messages sent from the website forms.
+Sign in at `/sign-in`, then:
+- **Blog**: write, publish or schedule posts.
+- **Website**: the home page paragraphs, badge and phone numbers.
 
 Built-in text lives in `apps/web/src/lib/content-defaults.ts` and is used until a block is saved,
 or when the API is not running.

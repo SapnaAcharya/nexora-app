@@ -1,11 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Eye, Heart, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { CategoryArt } from "@/components/public/blog-art";
-import { SupportArt } from "@/components/public/art";
-import { formatDate, type PostList, type PostSummary } from "@/lib/types";
+import { formatDate, type PostSummary } from "@/lib/types";
 
 export function Cover({ url, category, className = "" }: { url: string | null; category: string; className?: string }) {
   return url ? (
@@ -31,58 +30,30 @@ function Card({ post, featured }: { post: PostSummary; featured: boolean }) {
           </p>
           <h2 className={`mt-3 font-bold text-brand ${featured ? "text-2xl sm:text-3xl" : "text-lg"}`}>{post.title}</h2>
           <p className="mt-2 line-clamp-3 text-sm text-slate-500">{post.excerpt}</p>
-          <p className="mt-4 flex gap-4 text-xs text-slate-400">
-            <span className="flex items-center gap-1"><Eye size={14} /> {post.views}</span>
-            <span className="flex items-center gap-1"><Heart size={14} /> {post.likes}</span>
-          </p>
         </div>
       </Link>
     </motion.article>
   );
 }
 
-export function BlogExplorer() {
+export function BlogExplorer({ posts }: { posts: PostSummary[] }) {
   const [search, setSearch] = useState("");
-  const [query, setQuery] = useState({ search: "", category: "", page: 1 });
-  const [data, setData] = useState<PostList | null>(null);
-  const [items, setItems] = useState<PostSummary[]>([]);
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const t = setTimeout(() => setQuery((q) => (q.search === search ? q : { ...q, search, page: 1 })), 300);
-    return () => clearTimeout(t);
-  }, [search]);
-
-  useEffect(() => {
-    const abort = new AbortController();
-    const params = new URLSearchParams({ search: query.search, category: query.category, page: String(query.page) });
-    fetch(`/api/backend/blog/posts?${params}`, { signal: abort.signal })
-      .then((r) => (r.ok ? (r.json() as Promise<PostList>) : Promise.reject()))
-      .then((d) => {
-        setData(d);
-        setItems((old) => (query.page === 1 ? d.items : [...old, ...d.items]));
-        setError(false);
-        setLoading(false);
-      })
-      .catch(() => {
-        if (abort.signal.aborted) return;
-        setError(true);
-        setLoading(false);
-      });
-    return () => abort.abort();
-  }, [query]);
-
-  const filtered = query.search || query.category;
+  const [category, setCategory] = useState("");
+  const term = search.trim().toLowerCase();
+  const categories = [...new Set(posts.map((p) => p.category))].sort();
+  const items = posts.filter(
+    (p) => (!category || p.category === category) && `${p.title} ${p.excerpt}`.toLowerCase().includes(term),
+  );
+  const filtered = term || category;
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2">
-          {["", ...(data?.categories ?? [])].map((c) => (
-            <button key={c} onClick={() => setQuery((q) => ({ ...q, category: c, page: 1 }))}
-              className={`relative rounded-full px-4 py-1.5 text-sm font-medium ${query.category === c ? "text-white" : "bg-white text-slate-600 hover:text-brand"}`}>
-              {query.category === c && <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-brand" />}
+          {["", ...categories].map((c) => (
+            <button key={c} onClick={() => setCategory(c)}
+              className={`relative rounded-full px-4 py-1.5 text-sm font-medium ${category === c ? "text-white" : "bg-white text-slate-600 hover:text-brand"}`}>
+              {category === c && <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-brand" />}
               <span className="relative">{c || "All"}</span>
             </button>
           ))}
@@ -93,20 +64,9 @@ export function BlogExplorer() {
         </label>
       </div>
 
-      {error && (
+      {items.length === 0 && (
         <div className="mt-10 text-center">
-          <div className="mx-auto max-w-52"><SupportArt /></div>
-          <p role="alert" className="text-red-600">Could not load articles. Please try again shortly.</p>
-        </div>
-      )}
-      {loading && (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[0, 1, 2].map((i) => <div key={i} className="h-72 animate-pulse rounded-2xl bg-slate-200" />)}
-        </div>
-      )}
-      {!loading && !error && items.length === 0 && (
-        <div className="mt-10 text-center">
-          <CategoryArt category={query.category || "Attendance"} className="mx-auto max-w-sm rounded-2xl" />
+          <CategoryArt category={category || "Attendance"} className="mx-auto max-w-sm rounded-2xl" />
           <p className="mt-4 text-slate-500">{filtered ? "No articles match your search." : "The first article is coming soon."}</p>
         </div>
       )}
@@ -116,12 +76,6 @@ export function BlogExplorer() {
           {items.map((p, i) => <Card key={p.id} post={p} featured={i === 0 && !filtered} />)}
         </AnimatePresence>
       </motion.div>
-
-      {data && items.length < data.total && (
-        <div className="mt-10 text-center">
-          <button className="btn" onClick={() => setQuery((q) => ({ ...q, page: data.page + 1 }))}>Load more</button>
-        </div>
-      )}
     </div>
   );
 }

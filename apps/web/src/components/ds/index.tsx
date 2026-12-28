@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { Reveal } from "@/components/anim/reveal";
 
 // Shared building blocks of the public site's design system.
 
@@ -21,11 +21,11 @@ export function Button({ href, variant = "primary", className = "", children }: 
 
 export function SectionHeading({ eyebrow, title, text, dark = false }: { eyebrow: string; title: string; text?: string; dark?: boolean }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mx-auto max-w-2xl text-center">
+    <Reveal className="mx-auto max-w-2xl text-center">
       <p className={`text-xs font-bold uppercase tracking-[0.2em] ${dark ? "text-sky-300" : "text-brand-500"}`}>{eyebrow}</p>
       <h2 className={`font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl ${dark ? "text-white" : "text-navy"}`}>{title}</h2>
       {text && <p className={`mt-4 leading-7 ${dark ? "text-blue-200" : "text-slate-600"}`}>{text}</p>}
-    </motion.div>
+    </Reveal>
   );
 }
 

@@ -53,6 +53,7 @@ app.UseAuthorization();
 app.MapAuth(key);
 app.MapBlog(uploadDir);
 app.MapSite();
+app.MapCompanyApplications();
 
 using (var scope = app.Services.CreateScope())
 {

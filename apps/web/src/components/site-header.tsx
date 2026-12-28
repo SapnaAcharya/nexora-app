@@ -9,9 +9,9 @@ import { Menu, X } from "lucide-react";
 // The live site's menu, plus the blog.
 const nav = [
   ["Pricing", "/#pricing"],
-  ["Create Company", "https://nexorahrms.com/signup"],
-  ["Become a Partner", "https://nexorahrms.com/login"],
-  ["Privacy Policy", "https://policies.thefinmax.com/nexora-privacy-policy"],
+  ["Create Company", "/create-company"],
+  ["Become a Partner", "/partner"],
+  ["Privacy Policy", "/privacy"],
   ["Blog", "/blog"],
 ];
 
@@ -24,7 +24,7 @@ export function SiteHeader() {
 
   const links = (className: string) =>
     nav.map(([label, href]) => {
-      const active = href === "/blog" && path.startsWith("/blog");
+      const active = href.startsWith("/") && path.startsWith(href);
       return (
         <Link key={label} href={href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={`group relative font-medium hover:text-brand ${active ? "text-brand" : "text-slate-600"} ${className}`}>
           {label}

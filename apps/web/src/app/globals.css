@@ -65,3 +65,13 @@ body { background: #f8fafc; color: #0f172a; }
 .bg-cinema { background: radial-gradient(52rem 32rem at 8% 12%, #0ea5e933, transparent 70%), linear-gradient(150deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%); }
 .bg-grid { background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); }
 .glass { border: 1px solid #ffffff24; background: #ffffff12; backdrop-filter: blur(14px); }
+
+/* Marquee: the track moves by one of its two identical halves, left to right. */
+.marquee-track { animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { width: auto; justify-content: center; animation: none; }
+  .marquee-half { flex-shrink: 1; flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; }
+  .marquee-half + .marquee-half, .marquee-copy { display: none; }
+}

@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, Newspaper, Globe, PanelsTopLeft, Inbox } from "lucide-react";
+import { LayoutDashboard, LogOut, Newspaper, Globe, PanelsTopLeft, Building2 } from "lucide-react";
 import { motion } from "motion/react";
 
 const nav = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/blog", label: "Blog", icon: Newspaper },
   { href: "/admin/website", label: "Website", icon: PanelsTopLeft },
-  { href: "/admin/enquiries", label: "Demo requests", icon: Inbox },
+  { href: "/admin/companies", label: "Companies", icon: Building2 },
   { href: "/", label: "View site", icon: Globe },
 ];
 

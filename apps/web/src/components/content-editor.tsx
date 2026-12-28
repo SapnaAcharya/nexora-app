@@ -5,7 +5,9 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { Tabs, useToast } from "@/components/ui";
 import { defaults, type Content, type ContentKey } from "@/lib/content-defaults";
 
-const titles: Record<ContentKey, string> = { announcement: "Announcement", hero: "Home hero", login: "Main page text", contacts: "Phone numbers", modules: "Modules", plans: "Plans", faqs: "FAQ" };
+// Only the blocks the website shows.
+const titles = { login: "Main page text", contacts: "Phone numbers" } satisfies Partial<Record<ContentKey, string>>;
+type Key = keyof typeof titles;
 const label = (k: string) => k === "href" ? "Link address (#demo, /pricing or https://…)" : k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
 const blank = (s: unknown): unknown =>
   Array.isArray(s) ? [] : s && typeof s === "object" ? Object.fromEntries(Object.entries(s).map(([k, v]) => [k, blank(v)])) : typeof s === "boolean" ? false : "";
@@ -59,8 +61,8 @@ function Field({ name, value, sample, onChange }: { name: string; value: unknown
 
 export function ContentEditor({ content }: { content: Content }) {
   const router = useRouter();
-  const keys = Object.keys(titles) as ContentKey[];
-  const [key, setKey] = useState<ContentKey>("announcement");
+  const keys = Object.keys(titles) as Key[];
+  const [key, setKey] = useState<Key>("login");
   const [draft, setDraft] = useState<Record<string, unknown>>(content);
   const [busy, setBusy] = useState(false);
   const [toast, notify] = useToast();
