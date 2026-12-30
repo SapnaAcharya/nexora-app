@@ -18,7 +18,7 @@ It is created only when the database has no users.
 
 Sign in at `/sign-in`, then:
 - **Blog**: write, publish or schedule posts.
-- **Website**: the home page paragraphs, badge and phone numbers.
+- **Website**: the About Us text. The home page hero wording is written in the code.
 
 Built-in text lives in `apps/web/src/lib/content-defaults.ts` and is used until a block is saved,
 or when the API is not running.

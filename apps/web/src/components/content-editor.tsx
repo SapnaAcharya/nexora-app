@@ -6,7 +6,7 @@ import { Tabs, useToast } from "@/components/ui";
 import { defaults, type Content, type ContentKey } from "@/lib/content-defaults";
 
 // Only the blocks the website shows.
-const titles = { login: "Main page text", contacts: "Phone numbers" } satisfies Partial<Record<ContentKey, string>>;
+const titles = { login: "Main page text" } satisfies Partial<Record<ContentKey, string>>;
 type Key = keyof typeof titles;
 const label = (k: string) => k === "href" ? "Link address (#demo, /pricing or https://…)" : k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
 const blank = (s: unknown): unknown =>

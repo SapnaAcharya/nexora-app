@@ -1,14 +1,11 @@
 "use client";
-import { Marquee } from "@/components/anim/marquee";
 import { Reveal } from "@/components/anim/reveal";
-import { SectionHeading } from "@/components/ds";
 import { CinematicHero } from "@/components/home/cinematic-hero";
-import { FeatureExplorer } from "@/components/home/feature-explorer";
-import { BiometricStory } from "@/components/home/biometric-story";
+import { HowItWorks } from "@/components/home/how-it-works";
 import { PricingCards } from "@/components/home/pricing-cards";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import type { Content } from "@/lib/content-defaults";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import Link from "next/link";
 import { motion, useScroll } from "motion/react";
 import * as L from "lucide-react";
@@ -22,31 +19,36 @@ const reveal = (delay = 0) => ({
   viewport: { once: true, amount: 0.2 },
   transition: { delay, type: "spring" as const, stiffness: 90, damping: 16 },
 });
-export function CurrentPage({ posts, login, contacts }: { posts: PostSummary[]; login: Content["login"]; contacts: Content["contacts"] }) {
+export function CurrentPage({ posts }: { posts: PostSummary[] }) {
   const { scrollYProgress } = useScroll();
   return (
     <div className="scroll-smooth bg-slate-50">
       <motion.div style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-sky-400" />
+      <SmoothScroll />
       <SiteHeader />
 
-      <CinematicHero login={login} contacts={contacts} />
-
-      <Marquee />
+      <CinematicHero />
 
       <div id="story" className="scroll-mt-16">
-        <BiometricStory paragraphs={login.paragraphs} />
+        <HowItWorks />
       </div>
 
-      <section className="mx-auto max-w-7xl px-5 py-20">
-        <SectionHeading eyebrow="Features" title="Everything Your Team Needs" text="From biometric sync to multi-branch payroll — Nexora HRMS covers the full lifecycle of workforce management." />
-        <FeatureExplorer />
+      <section className="bg-blue-50 px-5 py-16">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">About us</p>
+          <h2 className="mt-4 text-3xl font-bold text-brand sm:text-4xl">About Nexora</h2>
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">
+            RiddhaSoft Pvt. Ltd. created Nexora HRMS to bring everyday workforce operations together in one platform. Teams can manage employee records, attendance, leave, payroll, and other core HR work through Nexora.
+          </p>
+          <Link href="/about" className="btn mt-7">Read our story <L.ArrowRight size={18} /></Link>
+        </Reveal>
       </section>
 
-      <section id="pricing" className="scroll-mt-16 bg-white px-5 py-20">
+      <section id="pricing" className="scroll-mt-16 bg-white px-5 pb-20 pt-8">
         <Reveal className="text-center">
           <p className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand"><L.CreditCard size={13} /> Pricing</p>
           <h2 className="mt-4 text-3xl font-bold text-brand sm:text-4xl">Plans That Grow With You</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-slate-600">Start free and move up as your team grows. Every plan is billed per user per month, with no setup fee.</p>
+          <p className="mx-auto mt-3 max-w-2xl text-slate-600">Move up as your team grows. Every plan is billed per user per month, with no setup fee.</p>
         </Reveal>
         <PricingCards />
       </section>
@@ -78,7 +80,7 @@ export function CurrentPage({ posts, login, contacts }: { posts: PostSummary[]; 
         <Reveal className="relative">
           <h2 className="text-3xl font-bold">Ready to modernise your attendance system?</h2>
           <p className="mt-3 text-blue-200">Join hundreds of Nepali companies already using Nexora HRMS.</p>
-          <motion.a href="/create-company" animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 2, repeat: Infinity }} className="btn mt-8 !bg-white !px-8 !py-3.5 !text-brand">Get Started <L.ArrowRight size={18} /></motion.a>
+          {/* <a href="tel:9" className="btn mt-8 !bg-white !px-8 !py-3.5 !text-brand">Talk to Sales <L.ArrowRight size={18} /></a> */}
         </Reveal>
       </section>
 

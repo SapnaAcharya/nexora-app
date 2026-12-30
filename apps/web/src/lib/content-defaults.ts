@@ -23,10 +23,10 @@ export const defaults = {
     "title": "About Nexora HRMS",
     "paragraphs": [
       {
-        "text": "Nexora HRMS is an innovative web-based time attendance software which provides stable communication for devices through LAN/WAN/Wi-Fi/GPRS/3G/4G. Users can access the software anywhere by web browser to remotely manage thousands of T&A terminals under complex networks (WLAN).",
+        "text": "Nexora HRMS is a complete HR management system that brings attendance, payroll, performance appraisals, training and resources, vacancies, and employee onboarding together in one platform.",
         "highlights": [
-          "LAN/WAN/Wi-Fi/GPRS/3G/4G",
-          "web browser"
+          "complete HR management system",
+          "attendance, payroll, and employee management"
         ]
       },
       {
@@ -51,14 +51,12 @@ export const defaults = {
     {
       "title": "New Registration",
       "phones": [
-        "9802265909",
         "9802265910"
       ]
     },
     {
       "title": "Support",
       "phones": [
-        "9802265909",
         "9802265910"
       ]
     },
@@ -224,7 +222,7 @@ export const defaults = {
     },
     {
       "question": "How do I get support?",
-      "answer": "Call 9802265909 or 9802265910."
+      "answer": "Call  9802265910."
     }
   ]
 };

@@ -1,95 +1,82 @@
 "use client";
-import Image from "next/image";
-import { useRef, useState } from "react";
-import { MotionConfig, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowRight, ChevronDown, CreditCard, Phone, Smartphone, UserPlus, Wrench, Zap } from "lucide-react";
-import { RotatingWords } from "@/components/anim/rotating-words";
+import { MotionConfig, motion } from "motion/react";
+import { ArrowRight, Building2, Headset, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ds";
-import type { Content } from "@/lib/content-defaults";
-import { AboutTabs } from "./about-tabs";
-import { HeroDashboard } from "./hero-dashboard";
-import { LoginPanel } from "./login-panel";
-import { SyncDiagram } from "./sync-diagram";
+import { HeroOrbit } from "@/components/home/hero-orbit";
 
-const contactIcons = [UserPlus, Wrench, CreditCard];
-const apps = [
-  ["Android App", "https://play.google.com/store/apps/details?id=com.companyname.riddha.hamrohajirimobile&hl=en"],
-  ["iOS App", "https://apps.apple.com/us/app/hamro-hajiri/id6502943997"],
+// Four reasons to choose Nexora, each with a small drawing of the idea.
+const highlights = [
+  { first: "Trusted by Businesses", second: "Across Nepal", art: (
+    <span className="flex -space-x-2">{["bg-blue-700", "bg-blue-500", "bg-violet-500", "bg-violet-700"].map((c) => <span key={c} className={`grid h-9 w-9 place-items-center rounded-full border-2 border-white text-white ${c}`}><Building2 size={15} /></span>)}</span>
+  ) },
+  { first: "Streamline HR Processes", second: "Boost Productivity", art: (
+    <span className="flex items-end gap-1.5">{["h-3", "h-5", "h-7", "h-10"].map((h) => <span key={h} className={`w-3 rounded-t bg-gradient-to-t from-brand-500 to-violet-500 transition-transform duration-300 group-hover:scale-y-110 ${h}`} />)}<TrendingUp size={22} className="mb-5 ml-1 text-emerald-500" /></span>
+  ) },
+  { first: "Dedicated Support", second: "Always with You", art: (
+    <span className="flex items-start">
+      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-600 text-white"><Headset size={23} /></span>
+      <span className="-ml-1 -mt-2 flex gap-1 rounded-full rounded-bl-none bg-blue-100 px-2.5 py-2">{[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 rounded-full bg-brand-500" />)}</span>
+    </span>
+  ) },
+  { first: "Flexible & Scalable", second: "for Your Business", art: (
+    <span className="flex items-end gap-2">{["h-4 w-4 bg-blue-300", "h-7 w-7 bg-blue-500", "h-10 w-10 bg-gradient-to-br from-brand-500 to-violet-600"].map((c) => <span key={c} className={`rounded-lg transition-transform duration-300 group-hover:-translate-y-1 ${c}`} />)}</span>
+  ) },
 ];
-const phrases = ["Smarter Attendance", "Seamless Payroll", "Intelligent HR Management", "Connected Workforce"];
 
 const rise = (delay: number) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.6, ease: "easeOut" as const } });
+// Hero text enters from the left, one line after another, once.
+const slide = (delay: number) => ({ initial: { opacity: 0, x: -80 }, animate: { opacity: 1, x: 0 }, transition: { delay, duration: 0.8, ease: "easeOut" as const } });
 
-export function CinematicHero({ login, contacts }: { login: Content["login"]; contacts: Content["contacts"] }) {
-  const [topic, setTopic] = useState(0);
-  const [paused, setPaused] = useState(false);
-  // The dashboard leans back and straightens as it scrolls in, and follows the pointer a little.
-  const stage = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "center center"] });
-  const lean = useTransform(scrollYProgress, [0, 1], [14, 0]);
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-3, 3]), { stiffness: 80, damping: 18 });
-  const tiltX = useSpring(useTransform(py, [-0.5, 0.5], [2, -2]), { stiffness: 80, damping: 18 });
-  const rotateX = useTransform([lean, tiltX], ([a, b]: number[]) => a + b);
+// The wording is the approved hero copy. Change it only when the copy is approved again.
+/** Brings in one word after another, left to right, once, so the eye can read along. */
+function Words({ text, start, step }: { text: string; start: number; step: number }) {
+  return text.split(" ").map((word, i) => (
+    <span key={i}><motion.span className="inline-block" initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: start + i * step, duration: 0.35 }}>{word}</motion.span> </span>
+  ));
+}
 
+export function CinematicHero() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="bg-cinema relative overflow-hidden text-white">
-        <div className="bg-grid absolute inset-0" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-14 lg:pt-20">
-          <div className="grid items-start gap-10 lg:grid-cols-[1.5fr_1fr]">
+      <section className="relative overflow-hidden bg-gradient-to-b from-white to-blue-50">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-48 w-full" aria-hidden>
+          <path d="M0 90 C260 200 520 200 820 130 S1280 20 1440 80 V220 H0Z" fill="#dbeafe" />
+          <path d="M0 150 C320 230 620 170 900 170 S1270 120 1440 140 V220 H0Z" fill="#bfdbfe" opacity="0.55" />
+        </svg>
+        <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-4 lg:pb-16">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1.2fr]">
             <div>
-              <motion.p {...rise(0)} className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wider"><Zap size={13} className="text-sky-300" /> {login.badge}</motion.p>
-              <motion.h1 {...rise(0.1)} className="font-display mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
-                {login.title}
-                <RotatingWords words={phrases} className="bg-gradient-to-r from-sky-200 to-sky-300 bg-clip-text text-transparent" />
-              </motion.h1>
-              <p className="sr-only">{phrases.join(", ")}</p>
-              <motion.div {...rise(0.2)}><AboutTabs paragraphs={login.paragraphs} active={topic} onSelect={setTopic} playing={!paused} onPause={setPaused} /></motion.div>
-
-              <div className="mt-7 grid gap-3 sm:grid-cols-3">
-                {contacts.map((c, i) => {
-                  const Icon = contactIcons[i % contactIcons.length];
-                  return (
-                    <motion.div key={c.title} {...rise(0.55 + i * 0.1)} whileHover={{ y: -5 }} className="glass rounded-2xl p-4">
-                      <p className="flex items-center gap-2 text-xs font-bold uppercase"><Icon size={15} className="shrink-0 text-sky-300" /> {c.title}</p>
-                      {c.phones.map((n) => <a key={n} href={`tel:${n}`} className="mt-2 flex items-center gap-1.5 text-sm text-blue-100 hover:text-white"><Phone size={12} /> {n}</a>)}
-                    </motion.div>
-                  );
-                })}
-              </div>
-
-              <motion.div {...rise(0.85)} className="mt-4 flex flex-wrap items-center gap-3">
-                <span className="text-xs font-semibold uppercase tracking-wide text-blue-100">Works with</span>
-                {["zkteco", "hikvision"].map((b) => <motion.span key={b} whileHover={{ scale: 1.06 }} className="rounded-lg bg-white px-4 py-2"><Image src={`/brand/${b}.png`} alt={b} width={120} height={40} className="h-7 w-24 object-contain" /></motion.span>)}
-              </motion.div>
-              <motion.div {...rise(0.95)} className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-blue-100">Downloads</span>
-                {apps.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="glass flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/20"><Smartphone size={14} /> {label}</a>)}
-              </motion.div>
-              <motion.div {...rise(1.05)} className="mt-7 flex flex-wrap gap-3">
-                <Button href="/create-company" variant="light">Start Free <ArrowRight size={16} className="transition group-hover:translate-x-1" /></Button>
-                <a href="#story" className="inline-flex items-center gap-1 px-2 py-3 text-sm font-semibold text-blue-200 hover:text-white">See how it works <ChevronDown size={16} /></a>
+              <motion.p {...slide(0)} className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1.5 text-xs font-bold text-brand">
+                <svg viewBox="0 0 10 12" className="h-4 w-3.5" aria-hidden><path d="M.5.5 9 6H3.5L9.5 11.5H.5Z" fill="#dc143c" stroke="#003893" strokeLinejoin="round" /></svg>
+                NEPAL&apos;S SMARTER HR &amp; WORKFORCE MANAGEMENT PLATFORM
+              </motion.p>
+              <h1 className="font-display mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 lg:text-[2.6rem]">
+                <Words text="Manage Your People." start={0.3} step={0.18} />
+                <span className="relative text-brand-500"><Words text="Empower Your Business." start={0.85} step={0.18} /></span>
+              </h1>
+              <h2 className="font-display mt-4 text-lg font-bold leading-7 text-navy"><Words text="Everything You Need to Manage and Develop Your Workforce." start={1.5} step={0.1} /></h2>
+              <p className="mt-3 max-w-lg leading-7 text-slate-600"><Words text="Manage your HR operations with integrated solutions for employee management, attendance, payroll, performance appraisal, training, recruitment and onboarding. Bring every stage of the employee lifecycle together through one connected platform." start={2.4} step={0.07} /></p>
+              <motion.div {...slide(0.5)} className="mt-7 flex flex-wrap gap-3">
+                <Button href="#story" variant="electric" className="!rounded-full">Explore Platform <ArrowRight size={16} className="transition group-hover:translate-x-1" /></Button>
+                <a href="tel:9802265910" className="btn-ghost !rounded-full">Request a Demo</a>
               </motion.div>
             </div>
-            <motion.div {...rise(0.4)}>
-              <LoginPanel />
-              <div className="mt-8 hidden lg:block"><SyncDiagram topic={topic} /></div>
+            <motion.div {...rise(0.3)} className="relative mx-auto w-full max-w-2xl">
+              <HeroOrbit />
             </motion.div>
           </div>
 
-          <div ref={stage} className="relative mt-14 [perspective:1600px]"
-            onPointerMove={(e) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); px.set((e.clientX - r.left) / r.width - 0.5); py.set((e.clientY - r.top) / r.height - 0.5); }}
-            onPointerLeave={() => { px.set(0); py.set(0); }}>
-            <div className="absolute inset-x-10 top-10 h-full rounded-full bg-blue-500/30 blur-[90px]" aria-hidden />
-            <motion.div {...rise(0.9)}>
-              <motion.div style={{ rotateX, rotateY }} className="relative [transform-style:preserve-3d]"><HeroDashboard /></motion.div>
-            </motion.div>
-
-
-          </div>
-
+          <ul className="relative mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {highlights.map((h, i) => (
+              <motion.li key={h.first} {...rise(0.5 + i * 0.12)}>
+                <div className="card card-hover group flex h-full flex-col items-center p-4 text-center hover:border-brand-500">
+                  <span className="flex h-12 items-end justify-center" aria-hidden>{h.art}</span>
+                  <p className="font-display mt-3 text-sm font-extrabold text-navy">{h.first}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">{h.second}</p>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </section>
     </MotionConfig>

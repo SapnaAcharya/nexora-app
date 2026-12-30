@@ -66,12 +66,25 @@ body { background: #f8fafc; color: #0f172a; }
 .bg-grid { background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); }
 .glass { border: 1px solid #ffffff24; background: #ffffff12; backdrop-filter: blur(14px); }
 
-/* Marquee: the track moves by one of its two identical halves, left to right. */
-.marquee-track { animation: marquee 45s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { width: auto; justify-content: center; animation: none; }
-  .marquee-half { flex-shrink: 1; flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; }
-  .marquee-half + .marquee-half, .marquee-copy { display: none; }
+
+/* A slow, small bob for decorative cards. The reduced-motion rule above switches it off. */
+.float { animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -7px; } }
+
+/* Homepage hero drawing: logo appears, cards fly out of it, then a light visits each module in turn. */
+.orbit-pop { animation: orbit-pop 0.7s cubic-bezier(.34,1.56,.64,1) 0.15s backwards; }
+@keyframes orbit-pop { from { opacity: 0; scale: .4; } }
+.orbit-card { animation: orbit-rise 0.6s ease-out backwards; }
+@keyframes orbit-rise { from { opacity: 0; transform: translateY(16px); } }
+@media (min-width: 640px) {
+  .orbit-card { animation: orbit-out 0.8s cubic-bezier(.22,1.2,.36,1) backwards; }
 }
+@keyframes orbit-out { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }
+/* Eight cards, one second apart. The pulse reaches the card as its icon lights up. */
+.orbit-pulse { animation: orbit-pulse 8s linear infinite; }
+@keyframes orbit-pulse { 12.5%, to { stroke-dashoffset: -100; } }
+.orbit-lit { animation: orbit-lit 8s ease-out infinite; }
+@keyframes orbit-lit { 0%, 8%, 26%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; } 14% { scale: 1.18; box-shadow: 0 0 0 5px #60a5fa40; } }
+/* The card the light has just reached steps forward. */
+.orbit-spot { animation: orbit-spot 8s ease-in-out infinite; }
+@keyframes orbit-spot { 0%, 8%, 30%, 100% { scale: 1; } 15%, 22% { scale: 1.12; box-shadow: 0 14px 30px #2563eb40; } }

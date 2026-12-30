@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf2ff"/>
+      <stop offset="1" stop-color="#cfdff8"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c7dcfb"/>
+    </linearGradient>
+    <filter id="far" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="near" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="640" height="440" fill="url(#wall)"/>
+
+  <!-- windows and the city beyond them -->
+  <g filter="url(#far)">
+    <rect x="20" y="20" width="600" height="300" fill="url(#sky)"/>
+    <g fill="#a9c6f2">
+      <rect x="40" y="190" width="55" height="130"/><rect x="100" y="150" width="42" height="170"/><rect x="170" y="220" width="70" height="100"/>
+      <rect x="410" y="200" width="60" height="120"/><rect x="480" y="130" width="50" height="190"/><rect x="545" y="180" width="60" height="140"/>
+    </g>
+    <g stroke="#8fb0e6" stroke-width="7">
+      <path d="M20 20V320M140 20V320M260 20V320M380 20V320M500 20V320M620 20V320M20 100H620M20 320H620"/>
+    </g>
+    <g fill="#fff"><ellipse cx="90" cy="12" rx="26" ry="8"/><ellipse cx="320" cy="12" rx="26" ry="8"/><ellipse cx="550" cy="12" rx="26" ry="8"/></g>
+  </g>
+
+  <!-- desk and plants -->
+  <g filter="url(#near)">
+    <rect x="-10" y="380" width="660" height="70" fill="#f4f8ff"/>
+    <rect x="-10" y="380" width="660" height="6" fill="#bdd0ee"/>
+    <g fill="#4f9d84">
+      <path d="M48 345C10 330 2 285 14 262C40 280 54 310 48 345ZM50 345C44 300 56 260 80 244C92 280 80 320 50 345ZM52 348C70 315 100 305 122 312C106 340 80 354 52 348Z"/>
+      <path d="M592 345C630 330 638 285 626 262C600 280 586 310 592 345ZM590 345C596 300 584 260 560 244C548 280 560 320 590 345ZM588 348C570 315 540 305 518 312C534 340 560 354 588 348Z"/>
+    </g>
+    <g fill="#fff" stroke="#bdd0ee" stroke-width="3">
+      <path d="M24 340H78L70 396H32Z"/>
+      <path d="M562 340H616L608 396H570Z"/>
+    </g>
+  </g>
+</svg>
